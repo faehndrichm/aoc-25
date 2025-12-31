@@ -1,5 +1,5 @@
 fn main() {
-    let input = std::fs::read_to_string("input.txt").unwrap();
+    let input = std::fs::read_to_string("day5/input.txt").unwrap();
 
     let (ingredients_str, id_str) = input.split_once("\n\n").unwrap();
 
@@ -18,11 +18,15 @@ fn main() {
         .map(|line| line.parse::<u64>().unwrap())
         .collect::<Vec<u64>>();
 
+    let start = std::time::Instant::now();
     let invalid_ids_count = solve1(&id_ranges, &ids);
     println!("{}", invalid_ids_count);
+    println!("{:?}", start.elapsed());
 
+    let start2 = std::time::Instant::now();
     let invalid_ids_count_2 = solve2(&id_ranges);
     println!("{}", invalid_ids_count_2);
+    println!("{:?}", start2.elapsed());
 }
 
 fn solve1(ranges: &Vec<(u64, u64)>, ids: &Vec<u64>) -> usize {
